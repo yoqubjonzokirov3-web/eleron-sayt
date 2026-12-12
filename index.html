@@ -933,7 +933,9 @@ function vanSVG(kind){
 }
 $$("[data-van]").forEach(el => el.innerHTML = vanSVG(el.dataset.van));
 const scene = $("#scene");
-if (scene && !reducedMotion.matches && "IntersectionObserver" in window){
+// Telefonda (yotiq holatda ham) animatsiya yo'q: vanlar va matnlar darrov joyida turadi
+const isPhone = matchMedia("(max-width:640px), (max-height:500px) and (pointer:coarse)").matches;
+if (scene && !isPhone && !reducedMotion.matches && "IntersectionObserver" in window){
   scene.classList.add("pending");
   const so = new IntersectionObserver(es => {
     if (!es[0].isIntersecting) return;
