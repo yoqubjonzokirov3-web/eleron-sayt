@@ -420,6 +420,12 @@ footer .logo img{height:40px}
   }
   .mbar .btn{min-height:50px;font-size:15px;padding:0 12px}
 }
+/* Telefonda (yotiq holatda ham) yetkazish bo'limida mashinalar yo'q, faqat matn; fon: to'q yashildan och yashilga */
+@media (max-width:640px), (max-height:500px) and (pointer:coarse){
+  .road{display:none}
+  .road-scene{background:linear-gradient(165deg,#0c1f15 0%,#145a33 60%,#1e8a4c 100%)}
+  .road-scene::before,.road-scene::after{display:none}
+}
 /* Kamroq harakat: siljish yo'q, ma'noli holat o'zgarishlari (rang, shaffoflik) qoladi */
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
