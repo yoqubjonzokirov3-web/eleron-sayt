@@ -104,10 +104,6 @@ header.nav.scrolled{border-color:var(--line)}
 .menu a:hover{color:var(--ink)}
 .menu a[aria-current]{color:var(--ink)}
 .menu a[aria-current]::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:2px;border-radius:2px;background:var(--green)}
-.nav-cta{display:flex;align-items:center;gap:16px}
-.nav-phone{font-weight:800;font-size:16px;text-align:right;line-height:1.2;white-space:nowrap}
-.nav-phone small{display:block;font-size:12px;font-weight:600;color:var(--muted)}
-.nav .btn{min-height:46px;padding:0 20px;font-size:15px}
 .subnav{display:none}
 
 /* Hero */
@@ -367,7 +363,6 @@ footer .logo img{height:40px}
   :root{--header-h:64px}
   .wrap{padding:0 16px}
   .subnav{padding:0 16px 10px}
-  .nav .btn,.nav-phone{display:none}
   .logo img{height:40px}
   .hero-lead{font-size:17px}
   .hero-actions .btn{flex:1 1 100%}
@@ -504,10 +499,6 @@ footer .logo img{height:40px}
       <a href="#aloqa">Aloqa</a>
       <a href="#savollar">Savollar</a>
     </nav>
-    <div class="nav-cta">
-      <a href="#" data-tel="0" class="nav-phone num"><span data-phone="0"></span><small data-status-short>Qo'ng'iroq qiling</small></a>
-      <a href="#" data-tg class="btn btn-tg"><svg><use href="#i-tg"/></svg>Telegram</a>
-    </div>
   </div>
   <nav class="subnav" aria-label="Bo'limlar">
     <a href="#narxlar">Narxlar</a>
@@ -812,7 +803,6 @@ function workStatus(){
 function paintStatus(){
   const s = workStatus();
   $$("[data-status]").forEach(el => { el.classList.toggle("closed", !s.open); el.querySelector("b").textContent = s.long; });
-  $$("[data-status-short]").forEach(el => el.textContent = s.short);
 }
 $$("[data-hours-text]").forEach(e => e.textContent = H.text);
 $$("[data-hours-off]").forEach(e => e.textContent = H.offText);
