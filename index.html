@@ -109,7 +109,9 @@ header.nav.scrolled{border-color:var(--line)}
 /* Ustma-ust bo'limlar: har bir bo'lim yopishib qoladi, keyingisi yumaloq burchak bilan ustiga chiqib keladi.
    Faqat position:sticky (brauzerning o'zi, JS'siz harakat) — telefonda ham qotmaydi.
    --panel-top JS'da hisoblanadi: qisqa bo'lim menyu ostida, uzun bo'lim pastki cheti bilan to'xtaydi. */
-.panel{position:sticky;top:var(--panel-top,0px);background:#fff}
+.panel{position:sticky;top:var(--panel-top,0px);z-index:0;background:#fff}
+/* ustiga keyingi bo'lim chiqayotganda qorayish qatlami (--dim JS'da) */
+.panel::after{content:"";position:absolute;inset:0;border-radius:inherit;background:#06140c;opacity:var(--dim,0);pointer-events:none;z-index:5}
 .panel + .panel{border-radius:36px 36px 0 0;box-shadow:0 -22px 44px -28px rgba(19,32,26,.32)}
 .panel-mint{background:var(--green-soft)}
 .panel-dark{background:var(--green-dark);color:#fff}
@@ -1095,9 +1097,38 @@ if ("IntersectionObserver" in window){
     const bottom = mbar && getComputedStyle(mbar).display !== "none" ? mbar.offsetHeight + 10 : 0;
     panels.forEach(p => {
       // qisqa bo'lim menyu ostida to'xtaydi; uzun bo'lim avval to'liq o'qiladi, keyin pastki cheti bilan to'xtaydi
-      p.style.setProperty("--panel-top", Math.min(top, vh - bottom - p.offsetHeight) + "px");
+      const t = Math.min(top, vh - bottom - p.offsetHeight);
+      p.style.setProperty("--panel-top", t + "px");
+      // kichrayish markazi: bo'limning ekranda ko'rinib turgan qismi o'rtasi
+      p.style.transformOrigin = `50% ${Math.round((Math.max(t, top) + vh) / 2 - t)}px`;
+    });
+    depth();
+  }
+
+  // Chuqurlik: keyingi bo'lim ustiga chiqqan sari oldingisi biroz kichrayadi va qorayadi (faqat laptopda)
+  const stacked = matchMedia("(min-width:641px) and (min-height:501px), (min-width:641px) and (pointer:fine)");
+  const live = () => panels.filter(p => p.offsetHeight > 0);
+  let raf = 0;
+  function depth(){
+    raf = 0;
+    const list = live();
+    const on = stacked.matches && !reducedMotion.matches;
+    const head = nav.offsetHeight;
+    // avval hammasi o'qiladi, keyin yoziladi (brauzer qayta hisoblashga majbur bo'lmasin)
+    const ks = list.map((p, i) => {
+      const next = list[i + 1];
+      if (!on || !next) return 0;
+      const nt = next.getBoundingClientRect().top;
+      return Math.min(1, Math.max(0, (vh - nt) / (vh - head)));
+    });
+    list.forEach((p, i) => {
+      const k = ks[i];
+      p.style.transform = k ? `scale(${(1 - .05 * k).toFixed(4)})` : "";
+      p.style.setProperty("--dim", (k * .45).toFixed(3));
     });
   }
+  addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(depth); }, { passive: true });
+
   layout(true);
   addEventListener("resize", () => layout(false));
   if ("ResizeObserver" in window) new ResizeObserver(() => layout(true)).observe(main);
