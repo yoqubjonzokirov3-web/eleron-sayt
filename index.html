@@ -106,6 +106,19 @@ header.nav.scrolled{border-color:var(--line)}
 .menu a[aria-current]::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:2px;border-radius:2px;background:var(--green)}
 .subnav{display:none}
 
+/* Ustma-ust bo'limlar: har bir bo'lim yopishib qoladi, keyingisi yumaloq burchak bilan ustiga chiqib keladi.
+   Faqat position:sticky (brauzerning o'zi, JS'siz harakat) — telefonda ham qotmaydi.
+   --panel-top JS'da hisoblanadi: qisqa bo'lim menyu ostida, uzun bo'lim pastki cheti bilan to'xtaydi. */
+.panel{position:sticky;top:var(--panel-top,0px);background:#fff}
+.panel + .panel{border-radius:36px 36px 0 0;box-shadow:0 -22px 44px -28px rgba(19,32,26,.32)}
+.panel-mint{background:var(--green-soft)}
+.panel-dark{background:var(--green-dark);color:#fff}
+.panel-dark .contact-box{background:none;border-radius:0;gap:56px;overflow:visible}
+.panel-dark .contact-info,.panel-dark .contact-list{padding:0}
+/* Bo'lim ichidagi matnlar ko'ringanda yumshoq chiqadi (faqat transform va opacity — silliq) */
+.rv{opacity:0;transform:translateY(28px)}
+.rv.in{opacity:1;transform:none;transition:opacity .8s var(--ease-out),transform .8s var(--ease-out);transition-delay:var(--rv-d,0ms)}
+
 /* Hero */
 .hero{padding:56px 0 80px;background:linear-gradient(180deg,#fff 0%,var(--bg-2) 100%)}
 .hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
@@ -353,6 +366,7 @@ footer .logo img{height:40px}
   .factory,.contact-box{grid-template-columns:1fr}
   .contact-info{padding:40px 28px 8px}
   .contact-list{padding:20px 28px 32px}
+  .panel-dark .contact-box{gap:28px}
 }
 @media (max-width:760px){
   .hero{padding:32px 0 60px}
@@ -412,6 +426,8 @@ footer .logo img{height:40px}
   .fact{padding:14px 20px}
   .map{min-height:260px}
   .contact-box{border-radius:24px}
+  .rv{transform:translateY(16px)}
+  .rv.in{transition-duration:.55s}
   .contact{padding:14px;gap:12px}
   .contact .ic{width:44px;height:44px}
   .contact b{font-size:16px}
@@ -427,6 +443,9 @@ footer .logo img{height:40px}
 }
 /* Telefonda (yotiq holatda ham) yetkazish bo'limida mashinalar yo'q, faqat matn; fon: to'q yashildan och yashilga */
 @media (max-width:640px), (max-height:500px) and (pointer:coarse){
+  /* Telefonda bo'limlar ustma-ust chiqmaydi: oddiy ketma-ket, ranglar qoladi */
+  .panel{position:relative;top:auto}
+  .panel + .panel{border-radius:0;box-shadow:none}
   .road{display:none}
   .road-scene{background:linear-gradient(165deg,#0c1f15 0%,#145a33 60%,#1e8a4c 100%)}
   .road-scene::before,.road-scene::after{display:none}
@@ -511,7 +530,7 @@ footer .logo img{height:40px}
 <main id="top">
 
 <!-- ============ HERO ============ -->
-<section class="hero">
+<section class="hero panel">
   <div class="wrap">
     <div>
       <h1>Элерон<br>shpaklyovka<br><em>zavod narxida</em></h1>
@@ -539,7 +558,7 @@ footer .logo img{height:40px}
 </section>
 
 <!-- ============ PRICE LIST ============ -->
-<section class="section" id="narxlar">
+<section class="section panel" id="narxlar">
   <div class="wrap">
     <div class="section-head">
       <h2>Narxlar ro'yxati</h2>
@@ -561,7 +580,7 @@ footer .logo img{height:40px}
 </section>
 
 <!-- ============ DELIVERY + PAYMENT ============ -->
-<section class="section" id="yetkazish" style="padding-top:0">
+<section class="section panel panel-mint" id="yetkazish">
   <div class="wrap">
     <div class="section-head">
       <h2>Yetkazib berish va to'lov</h2>
@@ -595,7 +614,7 @@ footer .logo img{height:40px}
 </section>
 
 <!-- ============ FACTORY (manzil kiritilganda chiqadi) ============ -->
-<section class="section" id="zavod" style="padding-top:0" hidden>
+<section class="section panel" id="zavod" hidden>
   <div class="wrap">
     <div class="section-head">
       <h2>Zavod manzili</h2>
@@ -614,7 +633,7 @@ footer .logo img{height:40px}
 </section>
 
 <!-- ============ CONTACT ============ -->
-<section class="section" id="aloqa" style="padding-top:0">
+<section class="section panel panel-dark" id="aloqa">
   <div class="wrap">
     <div class="contact-box">
       <div class="contact-info">
@@ -635,7 +654,7 @@ footer .logo img{height:40px}
 </section>
 
 <!-- ============ FAQ ============ -->
-<section class="section faq" id="savollar" style="padding-top:0">
+<section class="section panel faq" id="savollar">
   <div class="wrap">
     <div class="section-head">
       <h2>Ko'p beriladigan savollar</h2>
@@ -1050,11 +1069,79 @@ if ("IntersectionObserver" in window){
   const visible = new Map();
   const io = new IntersectionObserver(entries => {
     entries.forEach(e => visible.set(e.target.id, e.isIntersecting));
-    const current = sections.find(s => visible.get(s.id));
+    // Ustma-ust bo'limlarda orqadagilar ham "ko'rinadi": eng ustidagi (oxirgisi) hisoblanadi
+    const current = [...sections].reverse().find(s => visible.get(s.id));
     markCurrent(current ? current.id : "");
   }, { rootMargin: "-40% 0px -55% 0px" });
   sections.forEach(s => io.observe(s));
 }
+
+/* ===== Ustma-ust bo'limlar ===== */
+(function stack(){
+  const panels = $$(".panel");
+  const main = $("main");
+  // Ekran balandligi: telefonda manzil qatori yashirinib-chiqqanda sakramasligi uchun 100svh
+  const probe = document.createElement("div");
+  probe.style.cssText = "position:fixed;top:0;height:100vh;height:100svh;width:0;visibility:hidden;pointer-events:none";
+  document.body.appendChild(probe);
+  let vh = 0, lastW = 0;
+  function layout(force){
+    if (!force && innerWidth === lastW) return;       // faqat kenglik o'zgarganda (manzil qatori emas)
+    lastW = innerWidth;
+    vh = probe.offsetHeight;
+    const top = nav.offsetHeight;
+    // telefonda pastdagi "Qo'ng'iroq / Telegram" paneli bo'lim oxirini yopib qo'ymasin
+    const mbar = $(".mbar");
+    const bottom = mbar && getComputedStyle(mbar).display !== "none" ? mbar.offsetHeight + 10 : 0;
+    panels.forEach(p => {
+      // qisqa bo'lim menyu ostida to'xtaydi; uzun bo'lim avval to'liq o'qiladi, keyin pastki cheti bilan to'xtaydi
+      p.style.setProperty("--panel-top", Math.min(top, vh - bottom - p.offsetHeight) + "px");
+    });
+  }
+  layout(true);
+  addEventListener("resize", () => layout(false));
+  if ("ResizeObserver" in window) new ResizeObserver(() => layout(true)).observe(main);
+  addEventListener("load", () => layout(true));
+
+  // Menyudagi havolalar: yopishgan bo'limning asl joyiga silliq o'tish
+  const staticTop = el => {
+    let y = main.getBoundingClientRect().top + scrollY;
+    for (const p of panels){ if (p === el) return y; y += p.offsetHeight; }
+    return null;
+  };
+  document.addEventListener("click", e => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a || a.getAttribute("href").length < 2) return;
+    const target = document.getElementById(a.getAttribute("href").slice(1));
+    if (!target || !target.classList.contains("panel")) return;
+    const y = staticTop(target);
+    if (y == null) return;
+    e.preventDefault();
+    scrollTo({ top: Math.max(0, y - nav.offsetHeight), behavior: reducedMotion.matches ? "auto" : "smooth" });
+    history.replaceState(null, "", "#" + target.id);
+  });
+
+  // Bo'lim ichidagi matnlarning yumshoq chiqishi
+  if (reducedMotion.matches || !("IntersectionObserver" in window)) return;
+  const items = $$(".panel .section-head > *, .catalog-tools, .contact-info > *, .contact-list > *, .faq-list > *");
+  const ro = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add("in");
+    ro.unobserve(e.target);
+  }), { rootMargin: "0px 0px -8% 0px" });
+  items.forEach(el => {
+    const i = [...el.parentElement.children].indexOf(el);
+    el.style.setProperty("--rv-d", Math.min(i * 70, 420) + "ms");
+    el.classList.add("rv");
+    // tugagach asl holiga qaytadi (hover kabi effektlar buzilmasin)
+    el.addEventListener("transitionend", function done(ev){
+      if (ev.target !== el || ev.propertyName !== "transform") return;
+      el.classList.remove("rv", "in"); el.style.removeProperty("--rv-d");
+      el.removeEventListener("transitionend", done);
+    });
+    ro.observe(el);
+  });
+})();
 </script>
 </body>
 </html>
