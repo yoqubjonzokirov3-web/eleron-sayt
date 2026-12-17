@@ -2,10 +2,22 @@
 <html lang="uz">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Элерон: shpaklyovka va kafel yelimi zavod narxida · Toshkent</title>
 <meta name="description" content="Элерон quruq qorishmalari birinchi qo'ldan, to'g'ridan-to'g'ri zavoddan: shpaklyovka, kafel yelimi, suvoq, quyiladigan pol. 20 va 25 kg qoplar. Toshkent bo'ylab yetkazib berish.">
 <meta name="theme-color" content="#0E3F26">
+<link rel="icon" type="image/png" href="images/web/logo.png">
+<link rel="apple-touch-icon" href="images/web/logo.png">
+<!-- Telegram / WhatsApp / Facebook'da havola ulashilganda chiqadigan ko'rinish -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Элерон">
+<meta property="og:url" content="https://eleronmix.netlify.app/">
+<meta property="og:title" content="Элерон: shpaklyovka va kafel yelimi zavod narxida">
+<meta property="og:description" content="Zavoddan to'g'ridan-to'g'ri, vositachisiz. 20 va 25 kg qoplar. Toshkent bo'ylab yetkazib berish.">
+<meta property="og:image" content="https://eleronmix.netlify.app/images/web/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -44,8 +56,12 @@ img,svg{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
 button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 :focus-visible{outline:3px solid var(--green);outline-offset:3px;border-radius:8px}
+a,button,summary,input{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+/* Klaviatura bilan kiruvchilar uchun: Tab bosilganda chiqadi */
+.skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--ink);color:#fff;font-weight:800;padding:12px 18px;border-radius:12px;transition:top .2s}
+.skip:focus{top:12px}
 .wrap{max-width:var(--wrap);margin:0 auto;padding:0 20px}
-h1,h2,h3{font-family:"Unbounded",sans-serif;letter-spacing:-.02em;line-height:1.1;text-wrap:balance}
+h1,h2,h3,h4{font-family:"Unbounded",sans-serif;letter-spacing:-.02em;line-height:1.1;text-wrap:balance}
 .num{font-variant-numeric:tabular-nums}
 .section{padding:96px 0}
 .section-head{max-width:720px;margin-bottom:40px}
@@ -71,12 +87,6 @@ h1,h2,h3{font-family:"Unbounded",sans-serif;letter-spacing:-.02em;line-height:1.
 .btn-ghost:hover{border-color:var(--ink)}
 
 /* Top bar */
-.topbar{background:var(--green-dark);color:#d5e6db;font-size:13.5px;font-weight:600}
-.topbar .wrap{display:flex;justify-content:space-between;align-items:center;min-height:40px;padding-top:8px;padding-bottom:8px;gap:16px}
-.topbar .info{display:flex;gap:22px;min-width:0}
-.topbar .info span{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
-.topbar .info svg{width:15px;height:15px;color:#8fd3a8}
-.topbar a{color:#fff;white-space:nowrap;flex:none;font-weight:800}
 
 /* Header */
 header.nav{
@@ -103,17 +113,14 @@ header.nav.scrolled{border-color:var(--line)}
 /* Hero */
 .hero{padding:56px 0 80px;background:linear-gradient(180deg,#fff 0%,var(--bg-2) 100%)}
 .hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
-.chip{
-  display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 14px;border-radius:999px;
-  background:#fff;border:1px solid var(--line);font-size:13.5px;font-weight:700;margin-bottom:24px;
-}
-.chip .dot{width:8px;height:8px;border-radius:50%;background:var(--green)}
-.hero h1{font-size:clamp(34px,5vw,66px);font-weight:800}
+.hero h1{font-size:clamp(32px,5vw,66px);font-weight:800}
+/* Sarlavhaning uchinchi qatori: asosiy ustunlik (zavod narxi) brend yashilida */
+.hero h1 em{font-style:normal;color:var(--green)}
 .hero-lead{font-size:19px;color:var(--muted);margin:24px 0 32px;max-width:34em}
 .hero-lead b{color:var(--ink)}
 .hero-actions{display:flex;flex-wrap:wrap;gap:12px}
 .hero-facts{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:32px;font-weight:700;font-size:15px}
-.hero-facts span{display:inline-flex;align-items:center;gap:8px}
+.hero-facts > span{display:inline-flex;align-items:center;gap:8px}
 .hero-facts svg{width:18px;height:18px;color:var(--green)}
 
 /* Mahsulotlar ko'rgazmasi (swipe) */
@@ -182,14 +189,14 @@ header.nav.scrolled{border-color:var(--line)}
   background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
   display:flex;flex-direction:column;transition:border-color .2s, box-shadow .2s;
 }
-.card:hover{border-color:#c4d0c8;box-shadow:0 16px 36px -22px rgba(19,32,26,.35)}
+@media (hover:hover){ .card:hover{border-color:#c4d0c8;box-shadow:0 16px 36px -22px rgba(19,32,26,.35)} }
 .card-media{position:relative;background:var(--bg-2);display:grid;place-items:center;padding:22px 16px 14px;aspect-ratio:1/1}
 .card-media .bag{width:62%;max-width:150px;filter:drop-shadow(0 14px 14px rgba(0,0,0,.18));transition:transform .3s var(--ease-out)}
 @media (hover:hover){ .card:hover .card-media .bag{transform:translateY(-5px)} }
 .card-media .bag.photo{position:absolute;inset:18px 16px 12px;width:auto;max-width:none;filter:drop-shadow(0 14px 14px rgba(0,0,0,.18))}
 .card-media .bag.photo img{width:100%;height:100%;object-fit:contain}
 .card-body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
-.card-body h3{font-size:17px}
+.card-body h4{font-size:17px}
 .card-type{font-size:14px;color:var(--muted);font-weight:600;line-height:1.4;margin-top:-4px}
 .card-price{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:6px;margin-top:auto}
 .card-price b{font-family:"Unbounded";font-size:22px;font-weight:800;white-space:nowrap}
@@ -360,11 +367,14 @@ footer .logo img{height:40px}
   :root{--header-h:64px}
   .wrap{padding:0 16px}
   .subnav{padding:0 16px 10px}
-  .topbar .info span + span{display:none}
   .nav .btn,.nav-phone{display:none}
   .logo img{height:40px}
   .hero-lead{font-size:17px}
   .hero-actions .btn{flex:1 1 100%}
+  /* Telefonda pastdagi doimiy panelda "Qo'ng'iroq" bor: birinchi ekranda takrorlanmaydi */
+  .hero-actions .btn-call{display:none}
+  /* Pastki panel fokusdagi elementni yopib qo'ymasin */
+  html{scroll-padding-bottom:96px}
   .sw-bag{top:54%;height:56%}
   .sw-glow{top:54%;width:84%}
   .sw-tag{top:12px;left:12px;padding:10px 13px}
@@ -383,7 +393,7 @@ footer .logo img{height:40px}
   .card-media .bag{width:56px}
   .card-media .bag.photo{inset:6px}
   .card-body{padding:0;gap:4px}
-  .card-body h3{font-size:15px}
+  .card-body h4{font-size:15px}
   .card-type{font-size:12.5px;margin-top:0}
   .card-price{margin-top:2px}
   .card-price b{font-size:17px}
@@ -411,10 +421,10 @@ footer .logo img{height:40px}
   .contact .ic{width:44px;height:44px}
   .contact b{font-size:16px}
   .contact-info .btn{width:100%}
-  footer{padding-bottom:110px}
+  footer{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
   .toast{bottom:92px}
   .mbar{
-    display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:10px;right:10px;bottom:10px;z-index:60;
+    display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:60;
     background:rgba(255,255,255,.96);backdrop-filter:blur(10px);padding:8px;border-radius:20px;
     border:1px solid var(--line);box-shadow:0 10px 30px -10px rgba(0,0,0,.25)
   }
@@ -444,6 +454,7 @@ footer .logo img{height:40px}
 </style>
 </head>
 <body>
+<a class="skip" href="#top">Asosiy qismga o'tish</a>
 
 <!-- ============ Ikonkalar ============ -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -482,16 +493,6 @@ footer .logo img{height:40px}
   </svg>
 </template>
 
-<!-- ============ TOP BAR ============ -->
-<div class="topbar">
-  <div class="wrap">
-    <div class="info">
-      <span><svg><use href="#i-truck"/></svg>Toshkent bo'ylab yetkazib berish</span>
-      <span><svg><use href="#i-card"/></svg>Naqd, karta, Click, Payme</span>
-    </div>
-    <a href="#" data-tel="0" class="num" data-phone="0"></a>
-  </div>
-</div>
 
 <!-- ============ HEADER ============ -->
 <header class="nav" id="nav">
@@ -522,9 +523,8 @@ footer .logo img{height:40px}
 <section class="hero">
   <div class="wrap">
     <div>
-      <span class="chip"><span class="dot"></span>Zavoddan to'g'ridan-to'g'ri, vositachisiz</span>
-      <h1>Элерон<br>shpaklyovka</h1>
-      <p class="hero-lead">Shpaklyovka, kafel yelimi, suvoq va quyiladigan pol <b>birinchi qo'ldan</b>. Ustamasiz, shuning uchun narx <b>O'zbekiston bo'ylab eng arzon</b>.</p>
+      <h1>Элерон<br>shpaklyovka<br><em>zavod narxida</em></h1>
+      <p class="hero-lead">Shpaklyovka, kafel yelimi, suvoq va quyiladigan pol <b>zavoddan to'g'ridan-to'g'ri</b>. Vositachi va ustama yo'q, shuning uchun narx <b>O'zbekiston bo'ylab eng arzon</b>.</p>
       <div class="hero-actions">
         <a href="#narxlar" class="btn btn-ink">Narxlarni ko'rish <svg><use href="#i-arrow"/></svg></a>
         <a href="#" data-tel="0" class="btn btn-call"><svg><use href="#i-phone"/></svg>Qo'ng'iroq qilish</a>
@@ -542,8 +542,7 @@ footer .logo img{height:40px}
       <div class="sw-bar">
         <button type="button" class="sw-btn" data-dir="-1" aria-label="Oldingi mahsulot"><svg class="flip"><use href="#i-arrow"/></svg></button>
         <span class="sw-count num" aria-live="polite"><b id="sw-i">1</b> / <span data-count-products></span></span>
-        <button type="button" class="sw-btn" data-dir="1" aria-label="Keyingi mahsulot"><svg><use href="#i-arrow"/></svg></button>
-      </div>
+        <button type="button" class="sw-btn" data-dir="1" aria-label="Keyingi mahsulot"><svg><use href="#i-arrow"/></svg></button>      </div>
     </div>
   </div>
 </section>
@@ -597,7 +596,7 @@ footer .logo img{height:40px}
         </div>
       </div>
       <div class="scene-facts">
-        <div class="fact"><svg><use href="#i-card"/></svg><span><b>To'lov:</b> naqd, karta, Click yoki Payme</span></div>
+        <div class="fact"><svg><use href="#i-card"/></svg><span><b>To'lov:</b> naqd, Click, Payme va shu kabi ilovalardan to'lasangiz bo'ladi</span></div>
         <div class="fact"><svg><use href="#i-box"/></svg><span><b>Qadoq:</b> 20 va 25 kg li zavod qoplari</span></div>
       </div>
     </div>
@@ -659,7 +658,7 @@ footer .logo img{height:40px}
 <footer>
   <div class="wrap">
     <div class="logo" data-logo></div>
-    <div>© <span id="year"></span> · Элерон mahsulotlarini zavoddan to'g'ridan-to'g'ri sotish</div>
+    <div>© <span id="year"></span> · Элерон</div>
   </div>
 </footer>
 
@@ -710,18 +709,18 @@ const CONFIG = {
 
   // Mahsulotlar: nomi, guruhi, turi, 1 qop narxi (so'm), og'irligi (kg), rasmi
   products: [
-    { name: "Элерон C-01",     group: "shpak",  price: 40500,  kg: 20, img: "images/web/c-01.png",  type: "Gipsli, ichki ishlar uchun" },
-    { name: "Элерон C-001",    group: "shpak",  price: 85500,  kg: 20, img: "images/web/c-001.png", type: "Super finish, ichki ishlar uchun" },
-    { name: "Элерон C-03",     group: "shpak",  price: 50500,  kg: 20, img: "images/web/c-03.png",  type: "Fasad uchun, sement asosida" },
-    { name: "Элерон C-003",    group: "shpak",  price: 63500,  kg: 20, img: "images/web/c-003.png", type: "Fasad uchun, oq sement asosida" },
-    { name: "Элерон C-04",     group: "kafel",  price: 35000,  kg: 25, img: "images/web/c-04.png",  type: "Kafel yelimi" },
-    { name: "Элерон C-02",     group: "kafel",  price: 47000,  kg: 25, img: "images/web/c-02.png",  type: "Ekstra, kuchaytirilgan" },
-    { name: "Элерон C-09",     group: "kafel",  price: 111000, kg: 25, img: "images/web/c-09.png",  type: "Keramogranit va katta kafel uchun" },
-    { name: "Элерон C-08",     group: "kafel",  price: 123000, kg: 25, img: "images/web/c-08.png",  type: "Basseyn uchun, tashqi va ichki ishlar", keys: "бассейн" },
-    { name: "Элерон C-05",     group: "suvoq",  price: 40500,  kg: 20, img: "images/web/c-05.png",  type: "Gipsli suvoq «Unigips», ichki", keys: "штукатурка гипсовая унигипс shtukaturka" },
-    { name: "Элерон Eco Bond", group: "suvoq",  price: 38000,  kg: 25, img: "images/web/eco-bond.png", type: "Gipsli suvoq, universal", keys: "штукатурка гипсовая эко бонд shtukaturka" },
-    { name: "Элерон C-10",     group: "suvoq",  price: 60500,  kg: 25, img: "images/web/c-10.png",  type: "Quyiladigan pol, ichki", keys: "наливной пол наливные полы nalivnoy" },
-    { name: "Элерон C-11",     group: "suvoq",  price: 60500,  kg: 25, img: "images/web/c-11.png",  type: "Quyiladigan pol, ichki", keys: "наливной пол наливные полы nalivnoy" },
+    { name: "Элерон C-01",     group: "shpak",  price: 40500,  kg: 20, img: "images/web/c-01.webp", type: "Gipsli, ichki ishlar uchun" },
+    { name: "Элерон C-001",    group: "shpak",  price: 85500,  kg: 20, img: "images/web/c-001.webp", type: "Super finish, ichki ishlar uchun" },
+    { name: "Элерон C-03",     group: "shpak",  price: 50500,  kg: 20, img: "images/web/c-03.webp", type: "Fasad uchun, sement asosida" },
+    { name: "Элерон C-003",    group: "shpak",  price: 63500,  kg: 20, img: "images/web/c-003.webp", type: "Fasad uchun, oq sement asosida" },
+    { name: "Элерон C-04",     group: "kafel",  price: 35000,  kg: 25, img: "images/web/c-04.webp", type: "Kafel yelimi" },
+    { name: "Элерон C-02",     group: "kafel",  price: 47000,  kg: 25, img: "images/web/c-02.webp", type: "Ekstra, kuchaytirilgan" },
+    { name: "Элерон C-09",     group: "kafel",  price: 111000, kg: 25, img: "images/web/c-09.webp", type: "Keramogranit va katta kafel uchun" },
+    { name: "Элерон C-08",     group: "kafel",  price: 123000, kg: 25, img: "images/web/c-08.webp", type: "Basseyn uchun, tashqi va ichki ishlar", keys: "бассейн" },
+    { name: "Элерон C-05",     group: "suvoq",  price: 40500,  kg: 20, img: "images/web/c-05.webp", type: "Gipsli suvoq «Unigips», ichki", keys: "штукатурка гипсовая унигипс shtukaturka" },
+    { name: "Элерон Eco Bond", group: "suvoq",  price: 38000,  kg: 25, img: "images/web/eco-bond.webp", type: "Gipsli suvoq, universal", keys: "штукатурка гипсовая эко бонд shtukaturka" },
+    { name: "Элерон C-10",     group: "suvoq",  price: 60500,  kg: 25, img: "images/web/c-10.webp", type: "Quyiladigan pol, ichki", keys: "наливной пол наливные полы nalivnoy" },
+    { name: "Элерон C-11",     group: "suvoq",  price: 60500,  kg: 25, img: "images/web/c-11.webp", type: "Quyiladigan pol, ichki", keys: "наливной пол наливные полы nalivnoy" },
     { name: "Элерон C-15",     group: "boshqa", price: 100500, kg: 20, img: "", type: "" },
     { name: "Элерон C-005",    group: "boshqa", price: 100500, kg: 20, img: "", type: "" }
   ],
@@ -741,7 +740,7 @@ const CONFIG = {
     ["Viloyatlarga yetkazib berasizmi?", "Yo'q, yetkazib berish faqat Toshkent bo'ylab. Boshqa hududdan bo'lsangiz, o'z mashinangizni zavodga yuborib, mahsulotni olib ketishingiz mumkin."],
     ["Yetkazib berish qancha turadi?", "Zavod mashinasida yetkazish pullik, narxi manzilga qarab kelishiladi. O'z mashinangizni zavodga yuborsangiz, yetkazish uchun hech narsa to'lamaysiz."],
     ["Qoplar necha kilogramm?", "Mahsulotlar 20 kg va 25 kg li zavod qoplarida sotiladi. Har bir mahsulot yonida og'irligi yozilgan."],
-    ["Qanday to'lash mumkin?", "Naqd pul, bank kartasi, Click yoki Payme orqali."],
+    ["Qanday to'lash mumkin?", "Naqd pul, Click, Payme va shu kabi ilovalardan to'lasangiz bo'ladi."],
     ["Ish vaqtingiz qanday?", "Dushanbadan shanbagacha, soat 8:00 dan 17:00 gacha ishlaymiz. Yakshanba va har oyning 1-sanasi dam olish kuni. Telegramga istalgan vaqtda yozishingiz mumkin, ish vaqtida javob beramiz."]
   ]
 };
@@ -865,7 +864,7 @@ function cardHTML(p){
     <article class="card" id="${slugOf(p)}" style="view-transition-name:p${p.i}">
       <div class="card-media"><div class="bag ${p.img ? "photo" : ""}">${bagHTML(p)}</div></div>
       <div class="card-body">
-        <h3>${esc(p.name)}</h3>
+        <h4>${esc(p.name)}</h4>
         ${p.type ? `<div class="card-type">${esc(p.type)}</div>` : ""}
         <div class="card-price"><b class="num">${num(p.price)}</b><span>so'm · ${p.kg} kg qop</span></div>
       </div>
@@ -987,16 +986,23 @@ if (scene && !isPhone && !reducedMotion.matches && "IntersectionObserver" in win
   }, { passive: true });
   requestAnimationFrame(() => setActive(0));
 
-  // Avtomatik almashish: foydalanuvchi o'zi surgach yoki tugma bosgach butunlay to'xtaydi
-  let auto = !reducedMotion.matches, hover = false, visible = false;
-  const stopAuto = () => { auto = false; };
+  // Avtomatik almashish: har 5 soniyada keyingi mahsulot.
+  // Foydalanuvchi o'zi surganda yoki tugma bosganda hisob qaytadan boshlanadi (to'xtab qolmaydi);
+  // sichqoncha ustida yoki fokusda turganda kutadi.
+  const AUTO_MS = 5000;
+  const auto = !reducedMotion.matches;
+  let visible = false, last = Date.now();
+  const stopAuto = () => { last = Date.now(); };
   ["pointerdown", "wheel", "touchstart"].forEach(ev => track.addEventListener(ev, stopAuto, { passive: true }));
-  sw.addEventListener("pointerenter", () => hover = true);
-  sw.addEventListener("pointerleave", () => hover = false);
-  sw.addEventListener("focusin", () => hover = true);
-  sw.addEventListener("focusout", () => hover = false);
+  const canHover = matchMedia("(hover:hover)");
+  const held = () => (canHover.matches && sw.matches(":hover")) || sw.contains(document.activeElement);
   if ("IntersectionObserver" in window) new IntersectionObserver(es => visible = es[0].isIntersecting, { threshold: .5 }).observe(sw);
-  setInterval(() => { if (auto && !hover && visible && !document.hidden) go(idx + 1); }, 3200);
+  setInterval(() => {
+    if (held()) { last = Date.now(); return; }
+    if (!auto || !visible || document.hidden || Date.now() - last < AUTO_MS) return;
+    last = Date.now();
+    go(idx + 1);
+  }, 250);
 
   $$(".sw-btn").forEach(b => b.addEventListener("click", () => { stopAuto(); go(idx + Number(b.dataset.dir)); }));
   track.addEventListener("keydown", e => {
