@@ -952,7 +952,7 @@ if (scene && !isPhone && !reducedMotion.matches && "IntersectionObserver" in win
     return `
       <a class="sw-slide" href="#${slugOf(p)}" tabindex="-1" role="group" aria-roledescription="slide"
          aria-label="${i + 1} / ${products.length}: ${esc(p.name)}"
-         style="--glow-strong:${rgba(glow, .8)};--glow-soft:${rgba(glow, .45)};--glow-edge:${rgba(glow, .7)}">
+         style="--glow-strong:${rgba(glow, .6)};--glow-soft:${rgba(glow, .32)};--glow-edge:${rgba(glow, .5)}">
         <div class="sw-glow" aria-hidden="true"></div>
         <div class="sw-bag">${bagHTML(p, i > 1)}</div>
         <div class="sw-tag"><b>${esc(p.name)}</b><span>${esc(g.title || "")} · ${p.kg} kg</span></div>
